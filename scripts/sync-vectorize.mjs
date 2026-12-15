@@ -88,14 +88,14 @@ if (Object.keys(index).length === 0) {
         .filter((f) => f.endsWith(".md"))
         .map((f) => join(WIKI_DIR, f));
 } else {
-    const c = execSync(`git diff --name-only --diff-filter=ACMR HEAD~1 HEAD -- ${WIKI_DIR}/`)
-        .toString()
-        .trim();
-    changed = c ? c.split("\n").filter((f) => f.endsWith(".md")) : [];
-    const d = execSync(`git diff --name-only --diff-filter=D HEAD~1 HEAD -- ${WIKI_DIR}/`)
-        .toString()
-        .trim();
-    deleted = d ? d.split("\n").filter((f) => f.endsWith(".md")) : [];
+    // -z 保留中文文件名，避免 Git 引号和八进制转义让 .md 匹配失效。
+    const paths = (filter) =>
+        execSync(`git diff --no-renames --name-only -z --diff-filter=${filter} HEAD~1 HEAD -- ${WIKI_DIR}/`)
+            .toString()
+            .split("\0")
+            .filter((f) => f.endsWith(".md"));
+    changed = paths("AM");
+    deleted = paths("D");
 }
 
 if (!changed.length && !deleted.length) {
@@ -103,7 +103,7 @@ if (!changed.length && !deleted.length) {
     process.exit(0);
 }
 
-await vzDelete([...changed, ...deleted].flatMap((f) => index[basename(f)] || []));
+const stale = new Set([...changed, ...deleted].flatMap((f) => index[basename(f)] || []));
 
 let total = 0;
 for (const filepath of changed) {
@@ -119,10 +119,12 @@ for (const filepath of changed) {
     }));
     const count = await vzUpsert(vectors);
     index[filename] = sections.map((s) => s.id);
+    for (const id of index[filename]) stale.delete(id);
     total += count;
     console.log(`${filename}: ${vectors.length} 块`);
 }
 
+await vzDelete([...stale]);
 for (const filepath of deleted) {
     delete index[basename(filepath)];
     console.log(`已删除: ${basename(filepath)}`);

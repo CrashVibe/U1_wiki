@@ -68,12 +68,15 @@ export default defineConfig({
                     {
                         text: "✨ 姚奕功能介绍",
                         items: [
+                            { text: "渔港 · 群梦境与委托", link: "/yaoyi-func/渔港" },
                             { text: "钓鱼 🔥", link: "/yaoyi-func/钓鱼" },
+                            { text: "今日搭子", link: "/yaoyi-func/今日搭子" },
+                            { text: "每周群报", link: "/yaoyi-func/每周群报" },
                             { text: "今日运势 🔥", link: "/yaoyi-func/今日运势" },
                             { text: "娶群友", link: "/yaoyi-func/娶群友" },
                             { text: "回声洞", link: "/yaoyi-func/回声洞" },
                             { text: "次元币", link: "/yaoyi-func/次元币" },
-                            { text: "排行榜奖励", link: "/yaoyi-func/排行榜奖励" },
+                            { text: "周榜与月榜", link: "/yaoyi-func/排行榜奖励" },
                             { text: "成分姬", link: "/yaoyi-func/成分姬" },
                             { text: "答案之书", link: "/yaoyi-func/答案之书" },
                             { text: "今天吃什么", link: "/yaoyi-func/今天吃什么" },
