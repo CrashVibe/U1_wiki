@@ -70,6 +70,7 @@ export default defineConfig({
                         items: [
                             { text: "渔港 · 群梦境与委托", link: "/yaoyi-func/渔港" },
                             { text: "钓鱼 🔥", link: "/yaoyi-func/钓鱼" },
+                            { text: "传家鱼", link: "/yaoyi-func/传家鱼" },
                             { text: "今日搭子", link: "/yaoyi-func/今日搭子" },
                             { text: "每周群报", link: "/yaoyi-func/每周群报" },
                             { text: "今日运势 🔥", link: "/yaoyi-func/今日运势" },
